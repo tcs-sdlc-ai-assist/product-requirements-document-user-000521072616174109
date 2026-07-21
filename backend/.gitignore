@@ -1,0 +1,30 @@
+# .NET build outputs
+bin/
+obj/
+
+# IDE and user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Secrets and local configuration
+.env
+appsettings.Development.json
+secrets.json
+
+# General generated files
+node_modules/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+coverage/
+.DS_Store
+
+# Local database and logs
+*.db
+*.sqlite
+*.sqlite3
+logs/

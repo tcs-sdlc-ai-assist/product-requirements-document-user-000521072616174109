@@ -1,0 +1,127 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.access-shell {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+.access-header,
+.wordmark {
+  display: flex;
+  align-items: center;
+}
+
+.access-header {
+  justify-content: space-between;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wordmark {
+  gap: var(--space-2);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wordmark svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.access-header > a:not(.wordmark) {
+  color: var(--foreground-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.access-header > a:not(.wordmark):hover {
+  color: var(--primary-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.access-content {
+  max-width: 680px;
+  padding-block: clamp(var(--space-16), 15vh, var(--space-24));
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--primary-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.access-content h1 {
+  max-width: 19ch;
+  font-size: clamp(2.25rem, 5vw, 3.8rem);
+  letter-spacing: -0.035em;
+}
+
+.access-content > p:not(.eyebrow) {
+  max-width: 62ch;
+  margin: var(--space-5) 0 0;
+  color: var(--foreground-muted);
+  font-size: var(--text-lg);
+}
+
+.access-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-block: var(--space-12);
+}
+
+.access-steps > div {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+
+.numeric {
+  color: var(--primary-700);
+  font-size: var(--text-sm);
+}
+
+.access-steps h2 {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.access-steps p {
+  margin: var(--space-2) 0 0;
+  color: var(--foreground-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 680px) {
+  .access-content {
+    padding-block: var(--space-16);
+  }
+
+  .access-content h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .access-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-block: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 1ms !important;
+  }
+}

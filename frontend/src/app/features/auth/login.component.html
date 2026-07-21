@@ -1,0 +1,47 @@
+<main class="auth-shell">
+  <header class="auth-header">
+    <a class="wordmark" routerLink="/" aria-label="User Management System home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5h9l5 5v9H5Zm8-14v5h6M8 14h8M8 17h5" /></svg>
+      <span>User Management System</span>
+    </a>
+    <a class="back-link" routerLink="/">Back to overview</a>
+  </header>
+
+  <section class="auth-content" aria-labelledby="login-title">
+    <div class="auth-intro">
+      <p class="eyebrow">Secure workspace</p>
+      <h1 id="login-title">Sign in to continue.</h1>
+      <p>Use your assigned account to access the records and tools available to your role.</p>
+      <div class="demo-hint" aria-label="Demo credentials">
+        <span>Demo account</span>
+        <strong class="numeric">ravi.kumar</strong>
+        <code>Str0ng!Password-2026</code>
+      </div>
+    </div>
+
+    <form class="login-form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-describedby="login-help">
+      <p id="login-help" class="form-help">Both fields are required. Your session is secured after sign-in.</p>
+      @if (submitError) {
+        <div class="form-alert" role="alert" aria-live="assertive">{{ submitError }}</div>
+      }
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" autocomplete="username" aria-required="true" [attr.aria-invalid]="username.invalid && username.touched" [attr.aria-describedby]="username.invalid && username.touched ? 'username-error' : null" />
+        @if (username.invalid && username.touched) {
+          <p id="username-error" class="field-error" role="alert">Enter a username between 3 and 64 characters.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password" aria-required="true" [attr.aria-invalid]="password.invalid && password.touched" [attr.aria-describedby]="password.invalid && password.touched ? 'password-error' : null" />
+        @if (password.invalid && password.touched) {
+          <p id="password-error" class="field-error" role="alert">Enter a password between 12 and 128 characters.</p>
+        }
+      </div>
+      <button class="submit-button" type="submit" [disabled]="submitting" [attr.aria-busy]="submitting">
+        {{ submitting ? 'Signing in…' : 'Sign in' }}
+      </button>
+      <p class="access-copy">Need an account? <a routerLink="/signup">Request access from your administrator.</a></p>
+    </form>
+  </section>
+</main>

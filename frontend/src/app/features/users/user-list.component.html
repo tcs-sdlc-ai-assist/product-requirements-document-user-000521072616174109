@@ -1,0 +1,25 @@
+<section class="user-page" aria-labelledby="users-title">
+  <header class="page-header">
+    <div><p class="eyebrow">Administration</p><h1 id="users-title">User directory</h1><p>Search and manage active and archived accounts.</p></div>
+    @if (isAdmin) { <app-ui kind="button" variant="primary" label="Create user" (action)="createUser()"></app-ui> }
+  </header>
+
+  <section class="filters" aria-label="Directory filters">
+    <div class="field"><label for="directory-search">Search</label><input id="directory-search" type="search" [value]="query.search" placeholder="Username, city, or full identifier" (input)="search($any($event.target).value)"></div>
+    <div class="field"><label for="country-filter">Country</label><input id="country-filter" maxlength="2" [value]="query.country" (input)="query.country = $any($event.target).value" (change)="applyFilters()" placeholder="IN"></div>
+    <div class="field"><label for="education-filter">Education</label><input id="education-filter" [value]="query.education" (input)="query.education = $any($event.target).value" (change)="applyFilters()" placeholder="BTech"></div>
+    <div class="field"><label for="status-filter">Status</label><select id="status-filter" [(ngModel)]="query.status" (change)="applyFilters()">@for (status of statuses; track status) { <option [value]="status">{{ status | titlecase }}</option> }</select></div>
+  </section>
+
+  @if (!isAdmin) { <p class="access-notice" role="alert">Your account does not have permission to manage users.</p> }
+  @else {
+    @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+    <app-data-table [columns]="columns" [rows]="result.items" caption="User directory results" [loading]="loading" [error]="error" searchPlaceholder="Table search" (rowAction)="openUser($event)" (retry)="load()"></app-data-table>
+    <footer class="server-pagination" [attr.aria-label]="'Directory pagination'">
+      <label for="directory-page-size">Results per page</label>
+      <select id="directory-page-size" [value]="query.pageSize" (change)="setPageSize($any($event.target).value)"><option [value]="20">20</option><option [value]="50">50</option><option [value]="100">100</option></select>
+      <span class="numeric">Showing {{ result.items.length ? ((result.page - 1) * result.pageSize) + 1 : 0 }}–{{ ((result.page - 1) * result.pageSize) + result.items.length }} of {{ result.total }}</span>
+      <div><button type="button" (click)="changePage(result.page - 1)" [disabled]="loading || result.page <= 1">Previous</button><button type="button" (click)="changePage(result.page + 1)" [disabled]="loading || !result.totalPages || result.page >= result.totalPages">Next</button></div>
+    </footer>
+  }
+</section>

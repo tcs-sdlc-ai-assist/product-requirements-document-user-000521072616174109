@@ -1,0 +1,38 @@
+# Node and Angular artifacts
+node_modules/
+dist/
+build/
+.angular/
+coverage/
+
+# .NET artifacts
+bin/
+obj/
+TestResults/
+
+# Python tooling artifacts used by local tooling
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local environment files and secrets (per-tier examples remain tracked)
+.env
+.env.*
+!.env.example
+frontend/.env
+backend/.env
+
+# MongoDB local data
+mongo-data/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

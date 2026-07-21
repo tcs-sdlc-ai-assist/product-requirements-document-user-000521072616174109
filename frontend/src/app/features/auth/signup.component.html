@@ -1,0 +1,20 @@
+<main class="access-shell">
+  <header class="access-header">
+    <a class="wordmark" routerLink="/" aria-label="User Management System home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5h9l5 5v9H5Zm8-14v5h6M8 14h8M8 17h5" /></svg>
+      <span>User Management System</span>
+    </a>
+    <a routerLink="/login">Sign in</a>
+  </header>
+  <section class="access-content" aria-labelledby="access-title">
+    <p class="eyebrow">Access is administered</p>
+    <h1 id="access-title">Request access through your team administrator.</h1>
+    <p>This workspace does not offer self-service registration. An authorized administrator creates accounts and assigns the access appropriate to each role.</p>
+    <div class="access-steps">
+      <div><span class="numeric">01</span><h2>Contact your administrator</h2><p>Share your name, team, and the work you need to complete.</p></div>
+      <div><span class="numeric">02</span><h2>Receive assigned credentials</h2><p>Your administrator will create an account after confirming the appropriate access.</p></div>
+      <div><span class="numeric">03</span><h2>Return here to sign in</h2><p>Use the credentials you receive to begin working in your authorized workspace.</p></div>
+    </div>
+    <app-ui kind="button" variant="primary" size="lg" label="Go to sign in" routerLink="/login"></app-ui>
+  </section>
+</main>

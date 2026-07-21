@@ -1,0 +1,9 @@
+@switch (kind) {
+  @case ('button') { <button type="button" [class]="buttonClass" [disabled]="disabled || loading" [attr.aria-busy]="loading" (click)="activate()"><span class="button-label">{{ loading ? 'Working…' : label }}</span></button> }
+  @case ('card') { <section class="ui-card"><ng-content></ng-content></section> }
+  @case ('status') { <span [class]="statusClass" role="status">{{ label }}</span> }
+  @case ('empty') { <section class="ui-empty" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8M8 13h5"/></svg><h3>{{ label }}</h3><p>{{ description }}</p><ng-content></ng-content></section> }
+  @case ('skeleton') { <div class="ui-skeleton" aria-busy="true" aria-label="Loading content"></div> }
+  @case ('modal') { @if (open) { <div class="ui-overlay" (click)="overlayClose($event)"><section class="ui-modal" role="dialog" aria-modal="true" [attr.aria-labelledby]="'ui-modal-title'" tabindex="-1"><header><h2 id="ui-modal-title">{{ label }}</h2><button #focusable type="button" class="close-button" aria-label="Close dialog" (click)="close()">×</button></header><p>{{ description }}</p><div class="modal-body"><ng-content></ng-content></div><footer><button #focusable type="button" class="ui-button secondary md" (click)="close()">Close</button></footer></section></div> } }
+  @case ('toast-region') { <section class="toast-region" aria-live="polite" aria-relevant="additions removals">@for (toast of toasts; track toast.id) { <div class="toast" [class]="toast.tone" [attr.role]="toast.tone === 'error' ? 'alert' : 'status'"><span>{{ toast.text }}</span><button type="button" aria-label="Dismiss notification" (click)="toastDismissed.emit(toast.id)">×</button></div> }</section> }
+}

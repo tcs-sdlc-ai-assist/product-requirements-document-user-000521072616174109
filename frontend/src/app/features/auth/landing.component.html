@@ -1,0 +1,42 @@
+<main class="landing-shell">
+  <header class="landing-header" aria-label="Primary navigation">
+    <a class="wordmark" routerLink="/" aria-label="User Management System home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5h9l5 5v9H5Zm8-14v5h6M8 14h8M8 17h5" /></svg>
+      <span>User Management System</span>
+    </a>
+    <nav class="header-actions" aria-label="Account navigation">
+      <a routerLink="/login">Sign in</a>
+      <app-ui kind="button" variant="primary" size="sm" label="Request access" routerLink="/signup"></app-ui>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="landing-title">
+    <div class="hero-copy">
+      <p class="eyebrow">A clear record, carefully managed</p>
+      <h1 id="landing-title">User administration without losing the human context.</h1>
+      <p class="lede">A focused workspace for trusted teams to maintain user records, coordinate access, and keep every change accountable.</p>
+      <div class="hero-actions">
+        <app-ui kind="button" variant="primary" size="lg" label="Sign in to your workspace" routerLink="/login"></app-ui>
+        <a class="quiet-link" routerLink="/signup">Need access?</a>
+      </div>
+    </div>
+    <aside class="record-preview" aria-label="A preview of the secure record workspace">
+      <div class="preview-heading"><span class="preview-mark" aria-hidden="true"></span><span>Active record</span><span class="record-status">Verified</span></div>
+      <div class="preview-name"><span class="preview-avatar" aria-hidden="true">RK</span><div><strong>Ravi Kumar</strong><small>Member profile</small></div></div>
+      <dl>
+        <div><dt>Location</dt><dd>Bengaluru, IN</dd></div>
+        <div><dt>Record state</dt><dd>Current</dd></div>
+        <div><dt>Last review</dt><dd class="numeric">21 JUL 2026</dd></div>
+      </dl>
+      <p class="preview-note">Sensitive identifiers remain masked by default.</p>
+    </aside>
+  </section>
+
+  <section class="principles" aria-label="Product principles">
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.2 2.9 8.1 7 10 4.1-1.9 7-5.8 7-10V6l-7-3Zm-3 9 2 2 4-4" /></svg><h2>Purposeful access</h2><p>Role-aware tools keep each workspace focused on the work a person is permitted to do.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l3 3v15H6V3h1Zm2 7h6m-6 4h6m-6 4h4" /></svg><h2>Records with continuity</h2><p>Keep essential profile information together, readable, and ready for an informed next step.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11v4l3 2" /></svg><h2>Accountable changes</h2><p>Clear activity history helps teams understand what changed and when it happened.</p></article>
+  </section>
+
+  <footer class="landing-footer"><span>Built for authorized internal teams.</span><a routerLink="/login">Sign in</a></footer>
+</main>

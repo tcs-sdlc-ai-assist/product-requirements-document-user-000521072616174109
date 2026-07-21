@@ -1,0 +1,12 @@
+<section class="detail-page" aria-labelledby="user-detail-title">
+  @if (loading) { <app-ui kind="skeleton"></app-ui> }
+  @else if (error && !user) { <p class="notice" role="alert">{{ error }}</p><app-ui kind="button" variant="secondary" label="Back to directory" (action)="back()"></app-ui> }
+  @else if (user) {
+    <header class="detail-header"><div><p class="eyebrow">User record</p><h1 id="user-detail-title">{{ user.username }}</h1><p>Account details and protected record metadata.</p></div><app-ui kind="status" [status]="user.isActive ? 'success' : 'neutral'" [label]="user.isActive ? 'Active' : 'Inactive'"></app-ui></header>
+    @if (error) { <p class="notice" role="alert">{{ error }}</p> }
+    <section class="identity-card" aria-label="User details"><dl class="details"><div><dt>Username</dt><dd>{{ user.username }}</dd></div><div><dt>Address</dt><dd>{{ user.address }}</dd></div><div><dt>City</dt><dd>{{ user.city }}</dd></div><div><dt>Country</dt><dd>{{ user.country }}</dd></div><div><dt>Education</dt><dd>{{ user.education }}</dd></div><div><dt>Aadhaar number</dt><dd>{{ user.aadhaarNumber }}</dd></div><div><dt>PAN number</dt><dd>{{ user.panNumber }}</dd></div><div><dt>Created</dt><dd>{{ user.createdAt | date:'medium' }}</dd></div><div><dt>Last updated</dt><dd>{{ user.updatedAt | date:'medium' }}</dd></div><div><dt>Record version</dt><dd>{{ user.version }}</dd></div></dl>
+      <div class="actions"><app-ui kind="button" variant="secondary" label="Back to directory" (action)="back()"></app-ui>@if (isAdmin && user.isActive) { <app-ui kind="button" variant="secondary" label="Edit user" (action)="edit()"></app-ui><app-ui kind="button" variant="danger" label="Deactivate user" [disabled]="processing" (action)="requestDeactivate()"></app-ui> }</div>
+    </section>
+    <app-ui kind="modal" [open]="confirmDeactivation" label="Deactivate user" description="This action disables access without deleting the account." (closed)="closeConfirmation()"><p class="confirm-copy">Deactivate {{ user.username }}? You can retain the record for audit history, but it will no longer be available through direct detail lookup.</p><div class="actions"><app-ui kind="button" variant="danger" [label]="processing ? 'Deactivating…' : 'Deactivate user'" [disabled]="processing" (action)="deactivate()"></app-ui><app-ui kind="button" variant="secondary" label="Cancel" [disabled]="processing" (action)="closeConfirmation()"></app-ui></div></app-ui>
+  }
+</section>

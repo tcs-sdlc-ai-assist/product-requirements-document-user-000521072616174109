@@ -1,0 +1,22 @@
+<main class="audit-page" aria-labelledby="audit-title">
+  <header class="page-heading"><p class="eyebrow">Administration</p><h1 id="audit-title">Audit log</h1><p>Review system events without exposing event payloads or sensitive identity data.</p></header>
+  <section class="filter-panel" aria-label="Audit log filters">
+    <form [formGroup]="filters" (ngSubmit)="applyFilters()">
+      <div><label for="action">Action</label><select id="action" formControlName="action"><option value="">All actions</option><option *ngFor="let action of actions" [value]="action">{{ action }}</option></select></div>
+      <div><label for="status">Status</label><select id="status" formControlName="status"><option value="">All statuses</option><option value="success">Success</option><option value="failure">Failure</option></select></div>
+      <div><label for="from">From</label><input id="from" type="date" formControlName="from"></div><div><label for="to">To</label><input id="to" type="date" formControlName="to"></div>
+      <div><label for="sortOrder">Order</label><select id="sortOrder" formControlName="sortOrder"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div>
+      <div class="filter-actions"><app-ui kind="button" variant="primary" label="Apply filters" [loading]="loading"></app-ui><button type="button" class="text-button" (click)="resetFilters()">Clear</button></div>
+    </form>
+  </section>
+  <p class="feedback error" role="alert" *ngIf="error">{{ error }} <button type="button" (click)="search(result.page)">Retry</button></p>
+  <section class="records" aria-live="polite">
+    <div class="records-header"><h2>Events</h2><label for="page-size">Rows per page <select id="page-size" formControlName="pageSize" [formGroup]="filters" (change)="updatePageSize()"><option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option></select></label></div>
+    @if (loading) { <div class="skeletons" aria-label="Loading audit records"><app-ui kind="skeleton"></app-ui><app-ui kind="skeleton"></app-ui><app-ui kind="skeleton"></app-ui></div> }
+    @else if (!error && result.items.length === 0) { <app-ui kind="empty" [label]="filters.dirty ? 'No matching events' : 'No audit events'" [description]="filters.dirty ? 'Try broadening or clearing the filters.' : 'Events will appear here when recorded.'"></app-ui> }
+    @else if (!error) {
+      <div class="table-wrap"><table><caption class="sr-only">Audit events</caption><thead><tr><th scope="col">Event</th><th scope="col">Status</th><th scope="col">Occurred</th><th scope="col">Actor</th><th scope="col">Target</th><th scope="col">Correlation</th></tr></thead><tbody><tr *ngFor="let event of result.items"><td data-label="Event">{{ event.action }}</td><td data-label="Status"><app-ui kind="status" [status]="statusTone(event.status)" [label]="event.status"></app-ui></td><td data-label="Occurred">{{ event.timestamp | date:'medium' }}</td><td data-label="Actor">{{ maskedId(event.actorUserId) }}</td><td data-label="Target">{{ maskedId(event.targetUserId || event.userId) }}</td><td data-label="Correlation">{{ maskedId(event.correlationId) }}</td></tr></tbody></table></div>
+      <footer class="pagination"><span>Showing {{ rangeStart() }}–{{ rangeEnd() }} of {{ result.total }}</span><div><button type="button" (click)="previous()" [disabled]="result.page <= 1">Previous</button><span aria-current="page">Page {{ result.page }} of {{ result.totalPages || 1 }}</span><button type="button" (click)="next()" [disabled]="result.page >= result.totalPages">Next</button></div></footer>
+    }
+  </section>
+</main>

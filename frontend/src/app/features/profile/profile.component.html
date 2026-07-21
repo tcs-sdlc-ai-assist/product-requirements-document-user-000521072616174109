@@ -1,0 +1,57 @@
+<main class="profile-page" aria-labelledby="profile-title">
+  <header class="page-heading">
+    <p class="eyebrow">Account</p>
+    <h1 id="profile-title">My profile</h1>
+    <p>Update the contact and identity details associated with your account.</p>
+  </header>
+
+  @if (loading) {
+    <section class="loading-card" aria-busy="true" aria-label="Loading profile"><app-ui kind="skeleton"></app-ui><app-ui kind="skeleton"></app-ui><app-ui kind="skeleton"></app-ui></section>
+  } @else if (profileError && !profile) {
+    <app-ui kind="empty" label="Profile unavailable" [description]="profileError"><app-ui kind="button" variant="secondary" label="Try again" (action)="loadProfile()"></app-ui></app-ui>
+  } @else {
+    <div class="profile-grid">
+      <section class="identity-panel" aria-label="Account summary">
+        <p class="identity-label">Signed-in account</p>
+        <h2>{{ profile?.username }}</h2>
+        <dl>
+          <div><dt>Account status</dt><dd><app-ui kind="status" [status]="profile?.isActive ? 'success' : 'error'" [label]="profile?.isActive ? 'Active' : 'Inactive'"></app-ui></dd></div>
+          <div><dt>Last updated</dt><dd>{{ profile?.updatedAt | date:'medium' }}</dd></div>
+          <div><dt>Aadhaar reference</dt><dd>{{ profile?.aadhaarNumber }}</dd></div>
+          <div><dt>PAN reference</dt><dd>{{ profile?.panNumber }}</dd></div>
+        </dl>
+        <p class="privacy-note">Sensitive references are displayed only in their server-provided masked form.</p>
+      </section>
+
+      <section class="form-panel">
+        <h2>Profile details</h2>
+        <p class="section-intro">Fields marked required must be completed before saving.</p>
+        <p class="feedback success" aria-live="polite" *ngIf="profileSuccess">{{ profileSuccess }}</p>
+        <p class="feedback error" role="alert" *ngIf="profileError">{{ profileError }}</p>
+        <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+          <div class="field wide"><label for="address">Address <span aria-hidden="true">*</span></label><input id="address" type="text" formControlName="address" aria-required="true" [attr.aria-invalid]="fieldInvalid(profileForm, 'address')" aria-describedby="address-error"><small id="address-error" role="alert" *ngIf="fieldInvalid(profileForm, 'address')">Enter an address of up to 250 characters.</small></div>
+          <div class="field"><label for="city">City <span aria-hidden="true">*</span></label><input id="city" type="text" formControlName="city" aria-required="true" [attr.aria-invalid]="fieldInvalid(profileForm, 'city')" aria-describedby="city-error"><small id="city-error" role="alert" *ngIf="fieldInvalid(profileForm, 'city')">Enter a city of up to 100 characters.</small></div>
+          <div class="field"><label for="country">Country code <span aria-hidden="true">*</span></label><input id="country" type="text" maxlength="2" autocomplete="country" formControlName="country" aria-required="true" [attr.aria-invalid]="fieldInvalid(profileForm, 'country')" aria-describedby="country-error"><small id="country-error" role="alert" *ngIf="fieldInvalid(profileForm, 'country')">Use a two-letter uppercase country code.</small></div>
+          <div class="field"><label for="education">Education <span aria-hidden="true">*</span></label><input id="education" type="text" formControlName="education" aria-required="true" [attr.aria-invalid]="fieldInvalid(profileForm, 'education')" aria-describedby="education-error"><small id="education-error" role="alert" *ngIf="fieldInvalid(profileForm, 'education')">Enter education details of up to 100 characters.</small></div>
+          <div class="field"></div>
+          <div class="field"><label for="aadhaarNumber">Aadhaar number <span aria-hidden="true">*</span></label><input id="aadhaarNumber" type="password" inputmode="numeric" autocomplete="off" formControlName="aadhaarNumber" aria-required="true" [attr.aria-invalid]="fieldInvalid(profileForm, 'aadhaarNumber')" aria-describedby="aadhaar-error"><small id="aadhaar-error" role="alert" *ngIf="fieldInvalid(profileForm, 'aadhaarNumber')">Enter exactly 12 digits to confirm this value.</small></div>
+          <div class="field"><label for="panNumber">PAN number <span aria-hidden="true">*</span></label><input id="panNumber" type="password" autocomplete="off" formControlName="panNumber" aria-required="true" [attr.aria-invalid]="fieldInvalid(profileForm, 'panNumber')" aria-describedby="pan-error"><small id="pan-error" role="alert" *ngIf="fieldInvalid(profileForm, 'panNumber')">Use the format ABCDE1234F.</small></div>
+          <div class="form-actions"><app-ui kind="button" variant="primary" label="Save profile" [loading]="savingProfile" [disabled]="savingProfile"></app-ui></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="password-panel" aria-labelledby="password-title">
+      <h2 id="password-title">Change password</h2>
+      <p class="section-intro">Use 12–128 characters, including uppercase, lowercase, a number, and a symbol. You will be asked to sign in again.</p>
+      <p class="feedback success" aria-live="polite" *ngIf="passwordSuccess">{{ passwordSuccess }}</p>
+      <p class="feedback error" role="alert" *ngIf="passwordError">{{ passwordError }}</p>
+      <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
+        <div class="field"><label for="currentPassword">Current password <span aria-hidden="true">*</span></label><input id="currentPassword" type="password" autocomplete="current-password" formControlName="currentPassword" aria-required="true" [attr.aria-invalid]="fieldInvalid(passwordForm, 'currentPassword')" aria-describedby="current-password-error"><small id="current-password-error" role="alert" *ngIf="fieldInvalid(passwordForm, 'currentPassword')">Enter your current password.</small></div>
+        <div class="field"><label for="newPassword">New password <span aria-hidden="true">*</span></label><input id="newPassword" type="password" autocomplete="new-password" formControlName="newPassword" aria-required="true" [attr.aria-invalid]="fieldInvalid(passwordForm, 'newPassword')" aria-describedby="new-password-error"><small id="new-password-error" role="alert" *ngIf="fieldInvalid(passwordForm, 'newPassword')">Use the required password format.</small></div>
+        <div class="field"><label for="confirmPassword">Confirm new password <span aria-hidden="true">*</span></label><input id="confirmPassword" type="password" autocomplete="new-password" formControlName="confirmPassword" aria-required="true" [attr.aria-invalid]="fieldInvalid(passwordForm, 'confirmPassword') || passwordForm.hasError('passwordMismatch')" aria-describedby="confirm-password-error"><small id="confirm-password-error" role="alert" *ngIf="fieldInvalid(passwordForm, 'confirmPassword') || passwordForm.hasError('passwordMismatch')">Passwords must match.</small></div>
+        <div class="form-actions"><app-ui kind="button" variant="primary" label="Change password" [loading]="savingPassword" [disabled]="savingPassword"></app-ui></div>
+      </form>
+    </section>
+  }
+</main>
